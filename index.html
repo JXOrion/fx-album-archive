@@ -155,7 +155,62 @@ aside button:before{inset:-3px;border-width:1px}aside{gap:2.4vh}
 }
 
 </style>
-</head>
+<style>
+#bgm {gap:8px;white-space:nowrap;position:relative}
+#bgm .bars{display:flex;align-items:center;gap:2px;height:20px}
+.bars b{display:block;width:2px;border-radius:4px;height:32%;background:currentColor}
+.bars b:nth-child(2){height:72%;animation-delay:-.36s}
+.bars b:nth-child(3){height:100%;animation-delay:-.1s}
+.bars b:nth-child(4){height:58%;animation-delay:-.24s}
+.bars b:nth-child(5){height:40%;animation-delay:-.42s}
+#bgm.on .bars{color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){#bgm.on .bars b{animation-name:bPulse;animation-duration:.58s;animation-iteration-count:infinite;animation-direction:alternate}}
+@keyframes bPulse {from{transform:scaleY(.36)}to{transform:scaleY(1.13)}}
+#soundcard{position:fixed;inset:auto var(--edge) auto auto;top:max(62px,calc(7 * var(--unit)));z-index:40;width:min(368px,89vw);padding:20px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:18px;background:color-mix(in srgb,var(--light) 95%,transparent);backdrop-filter:blur(20px);color:var(--ink);box-shadow:0 12px 58px #3a08262b;margin:0;max-height:calc(100dvh - 82px);overflow:auto;overscroll-behavior:contain}
+#soundcard .panel-top span{font-size:11px}
+#soundcard .round{width:30px}
+#soundcard .song{display:flex;align-items:center;gap:14px;margin:12px 0 17px}
+#soundcard img{width:62px;aspect-ratio:1;box-shadow:0 3px 12px #160a2233}
+#soundcard strong{display:block;font:400 23px/1.2 Anton,Arial,sans-serif;letter-spacing:.01em}
+#soundcard a{font-size:13px;font-weight:bold;margin-top:8px;gap:4px;text-decoration:underline;text-underline-offset:3px}
+#soundcard a svg{width:13px;height:13px}
+#soundcard p{font-size:13px;overflow-wrap:anywhere;line-height:1.55;margin:10px 0 0;opacity:.82}
+#soundcard audio{width:100%;display:block;height:42px;margin-bottom:12px}
+#soundcard [hidden]{display:none!important}
+#pickMusic{width:100%;border-radius:40px;height:40px;color:var(--light);background:var(--ink);font-weight:bold;font-size:13px}
+#pickMusic:hover{background:var(--accent);color:white}
+@media(max-width:720px){#bgm{font-size:0;gap:0;min-width:24px}nav{gap:3vw}}
+@media(max-width:410px){.brand span{display:none}}
+
+#soundcard{border-radius:16px;box-shadow:0 12px 54px #35102322}
+#soundcard .panel-top span{display:flex;align-items:center;gap:8px;letter-spacing:.11em}
+#soundcard .panel-top span:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent)}
+#soundcard .song{margin:16px 0 18px;gap:13px}
+#soundcard .song>div{flex:1;min-width:0}
+#soundcard strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#soundcard .song a{font:600 12px Arial,sans-serif;text-decoration:none}
+#soundcard .song a:hover{text-decoration:underline}
+#soundcard .song img{border-radius:4px}
+#soundcard #audioPlay{width:44px;aspect-ratio:1;border-radius:100%;background:var(--ink);color:var(--light)}
+#audioPlay svg{fill:currentColor;stroke:none}
+#audioPlay[aria-pressed=true] .startIcon,#audioPlay[aria-pressed=false] .pauseIcon{display:none}
+#soundcard input[type=range]{margin:0;display:block;width:100%;height:20px;cursor:pointer;accent-color:var(--ink);touch-action:none}
+#soundcard .numbers{display:flex;justify-content:space-between;font:600 11px var(--mono);letter-spacing:.06em;margin-top:3px}
+#soundcard .mixer{display:flex;align-items:center;gap:12px;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);margin:14px 0 0;padding-top:10px}
+#soundcard .mixer button{width:auto;height:32px;background:transparent;color:inherit;font:600 11px var(--mono);letter-spacing:.05em}
+#soundcard .mixer button:hover{color:var(--accent)}
+#soundcard .mixer input{flex:1;min-width:32px}
+#soundcard #speaker{min-width:24px}
+#speaker[aria-pressed=false] .muted,#speaker[aria-pressed=true] .audible{display:none}
+#soundcard #musicStatus:empty{display:none}
+#soundcard #restore{margin-top:8px;font-size:12px;text-decoration:underline}
+#soundcard input[type=range]:focus-visible{outline-offset:0;border-radius:10px}
+#soundcard #seek:disabled{opacity:.55}
+@media(max-width:720px){#bgm{font-size:12px;gap:5px}#bgm .bars{height:16px}}
+@media(max-width:480px){.brand span{display:none}}
+@media(max-width:355px){#bgm{font-size:0;gap:0}#soundcard{padding:15px}#soundcard .song img{width:52px}}
+@media(max-height:500px){#soundcard{top:48px;max-height:calc(100dvh - 55px)}}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="M3 17l5-4 3 2 5-6 5 5"/></symbol>
@@ -174,6 +229,7 @@ aside button:before{inset:-3px;border-width:1px}aside{gap:2.4vh}
 <header>
 <div class="brand"><img id="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iNTQyIiB2aWV3Qm94PSIwIDAgMjMwIDEzMCI+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyIDExKSBza2V3WCgtMTUpIiBmaWxsPSIjMTAwYjExIj4KPHBhdGggZD0iTTIyIDEwNFY0Nkg3VjMwSDIzQzI0IDcgMzkgMSA2MSAxSDc4VjE3SDY0UTUwIDE3IDUwIDMwSDcwVjQ2SDQ5VjEwNFoiLz4KPHBhdGggZD0iTTExMSAyQzcwIDIxIDY1IDg4IDk1IDEwOUg3OEM0MCA4NiA1NSAxOCA5NiAyWiIvPgo8cGF0aCBkPSJNOTIgMjlIMTIxTDEzMSA0N0wxNDYgMjlIMTc1TDE0MiA2NEwxNjUgOTZIMTM0TDEyMyA3N0wxMDYgOTZINzdMMTEyIDYwWiIvPgo8cGF0aCBkPSJNMTYzIDJDMTk1IDIyIDE5MCA4NSAxNDYgMTA5SDE2MkMyMDUgODkgMjE5IDIyIDE4MCAyWiIvPgo8L2c+PC9zdmc+DQo=" alt="f(x)"><span>Album Archive</span></div>
 <nav>
+<button id="bgm" popovertarget="soundcard" aria-label="播放背景音乐" title="BGM · 4 Walls (inst)"><span class="bars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>BGM</button>
 <button id="photos" title="专辑写真"><svg><use href="#i-photo"/></svg>Photobook</button>
 <button id="motion" role="switch" aria-checked="true" title="暂停或开启自动动效"><i></i>Motion</button>
 <button id="full" aria-label="全屏" title="全屏"><svg><use href="#i-full"/></svg></button>
@@ -192,6 +248,19 @@ aside button:before{inset:-3px;border-width:1px}aside{gap:2.4vh}
 <div class="catalog"><div id="barcode"></div><span></span></div>
 </footer>
 </main>
+<section id="soundcard" popover aria-label="背景音乐">
+<div class="panel-top"><span>Background music</span><button class="round" popovertarget="soundcard" popovertargetaction="hide" aria-label="关闭音乐面板"><svg><use href="#i-close"/></svg></button></div>
+<div class="song"><img id="musicArt" alt="4 Walls"><div><strong id="musicTitle">4 Walls (inst)</strong><a id="originSong" href="https://www.youtube.com/watch?v=kEsjgvW49Dg" target="_blank" rel="noopener noreferrer">f(x) · YouTube<svg><use href="#i-ext"/></svg></a></div>
+<button id="audioPlay" aria-label="播放" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="startIcon" d="M6 3L21 12L6 21Z"/><path class="pauseIcon" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></div>
+<audio id="sound" loop preload="none"></audio>
+<input id="seek" type="range" min="0" max="206" step=".1" value="0" aria-label="播放进度" disabled>
+<div class="numbers"><span id="elapsed">0:00</span><span id="loopStatus" role="status">LOOP</span><span id="total">3:26</span></div>
+<div class="mixer"><button id="speaker" aria-label="静音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="audible" d="M16 9q3 3 0 6M19 6q6 6 0 12"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg></button>
+<input id="volume" type="range" min="0" max="100" step="1" value="38" aria-label="音量">
+<button id="pickMusic" title="更换本地音乐，不会上传" aria-label="更换本地音乐">LOCAL FILE</button><input id="musicFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg" hidden></div>
+<button id="restore" hidden>恢复 4 Walls (inst)</button>
+<p id="musicStatus" role="status"></p>
+</section>
 <dialog id="tracklist" aria-labelledby="trackname">
 <div class="panel-top"><span>Tracklist</span><button class="round close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
 <div class="album-info"><img alt=""><div><h2 id="trackname"></h2><p></p></div></div>
@@ -1237,5 +1306,61 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
-</template></body></html>
+</template><script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ const audio=el('sound'),button=el('bgm'),panel=el('soundcard'),picker=el('musicFile'),play=el('audioPlay'),msg=el('musicStatus'),seek=el('seek'),volume=el('volume'),speaker=el('speaker');
+ const builtin='4-walls-inst.mp3';
+ let fileUrl='',started=false;
+ el('musicArt').src=albums[3].cover;
+ audio.volume=.38;
+ const clock=sec=>Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0');
+ function sync(){
+  const running=!audio.paused&&!audio.error;
+  button.classList.toggle('on',running);
+  button.setAttribute('aria-label',running?'背景音乐播放中，打开播放控制':'播放背景音乐');
+  play.setAttribute('aria-label',running?'暂停':'播放');
+  play.setAttribute('aria-pressed',String(running));
+  el('loopStatus').textContent=audio.error?'ERROR':running?(audio.readyState<3?'LOADING':'LOOP'):'PAUSED';
+ }
+ function progress(){
+  seek.disabled=!Number.isFinite(audio.duration)||!audio.duration;
+  if(!seek.disabled){seek.max=audio.duration;el('total').textContent=clock(Math.round(audio.duration))}
+  seek.value=audio.currentTime||0;
+  el('elapsed').textContent=clock(audio.currentTime||0);
+ }
+ function soundLevel(){
+  const muted=audio.muted||audio.volume===0;
+  speaker.setAttribute('aria-pressed',String(muted));
+  speaker.setAttribute('aria-label',muted?'取消静音':'静音');
+  volume.value=muted?0:Math.round(audio.volume*100);
+ }
+ function start(){
+  msg.textContent='';
+  if(!started||audio.error){audio.src=fileUrl||builtin;started=true}
+  audio.play().catch(err=>{
+   if(err.name!=='AbortError'){msg.textContent='音乐暂时无法播放，请点播放重试或选择本地音频。';sync()}
+  });sync()
+ }
+ panel.addEventListener('beforetoggle',e=>{if(e.newState==='open'&&audio.paused)start()});
+ play.onclick=()=>audio.paused?start():audio.pause();
+ for(const event of ['playing','pause','play','waiting','error','canplay'])audio.addEventListener(event,sync);
+ for(const event of ['timeupdate','durationchange','loadedmetadata'])audio.addEventListener(event,progress);
+ audio.onvolumechange=soundLevel;
+ seek.oninput=()=>{audio.currentTime=+seek.value;progress()};
+ volume.oninput=()=>{audio.muted=false;audio.volume=+volume.value/100;soundLevel()};
+ speaker.onclick=()=>{if(audio.volume===0){audio.volume=.38;audio.muted=false}else audio.muted=!audio.muted;soundLevel()};
+ function changeTrack(file){
+  audio.pause();
+  if(fileUrl)URL.revokeObjectURL(fileUrl);
+  fileUrl=file?URL.createObjectURL(file):'';
+  el('musicTitle').textContent=file?file.name:'4 Walls (inst)';
+  el('originSong').hidden=!!file;el('restore').hidden=!file;
+  started=false;start()
+ }
+ el('pickMusic').onclick=()=>picker.click();
+ picker.onchange=()=>{const file=picker.files[0];if(file){changeTrack(file);picker.value=''}};
+ el('restore').onclick=()=>changeTrack(null);
+ for(const event of ['keydown','touchstart','touchend'])panel.addEventListener(event,e=>e.stopPropagation());
+})();</script></body></html>
 
